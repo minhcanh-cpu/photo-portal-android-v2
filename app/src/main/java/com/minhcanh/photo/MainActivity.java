@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Đang tải: " + fileName, Toast.LENGTH_SHORT).show();
         });
 
-        webView.loadUrl("https://minhcanh.duckdns.org:8080/");
+        webView.loadUrl("http://minhcanh.duckdns.org:8080/");
     }
 
     @Override
