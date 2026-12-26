@@ -6,18 +6,15 @@
           from PIL import Image
           import os, glob
 
-          # 1. Đổi tên app thành Minh Cảnh Studio
           strings_path = "app/src/main/res/values/strings.xml"
           os.makedirs(os.path.dirname(strings_path), exist_ok=True)
           with open(strings_path, "w", encoding="utf-8") as f:
               f.write('<resources>\n    <string name="app_name">Minh Cảnh Studio</string>\n</resources>\n')
 
-          # 2. Xóa icon cũ (png/webp)
           res = "app/src/main/res"
           for p in glob.glob(f"{res}/mipmap*/ic_launcher*.*"):
               os.remove(p)
 
-          # 3. Cắt minhcanh.png thành các cỡ icon chuẩn
           img = Image.open("minhcanh.png").convert("RGBA")
           for folder, size in [
               ("mipmap-mdpi", 48),
@@ -31,7 +28,6 @@
               img.resize((size, size), Image.Resampling.LANCZOS).save(os.path.join(d, "ic_launcher.png"))
               img.resize((size, size), Image.Resampling.LANCZOS).save(os.path.join(d, "ic_launcher_round.png"))
 
-          # 4. Ép adaptive icon trỏ về png
           for xml_path in glob.glob(f"{res}/mipmap-anydpi-v26/ic_launcher*.xml"):
               with open(xml_path, "w", encoding="utf-8") as f:
                   f.write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@mipmap/ic_launcher"/>\n    <foreground android:drawable="@mipmap/ic_launcher"/>\n</adaptive-icon>\n')
